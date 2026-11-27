@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ysamgh/research-gym/schemas/result.schema.json",
+  "title": "Research Gym Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "experiment_id", "status", "evaluator_version", "metrics", "provenance"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["valid_improvement", "no_improvement", "invalid", "failed", "inconclusive"] },
+    "evaluator_version": { "type": "string", "minLength": 1 },
+    "metrics": { "type": "object", "additionalProperties": { "type": "number" } },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_revision", "artifact_sha256"],
+      "properties": {
+        "source_revision": { "type": "string", "minLength": 1 },
+        "artifact_sha256": { "type": "array", "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+        "wall_time_seconds": { "type": "number", "minimum": 0 },
+        "seed": { "type": "integer" }
+      }
+    },
+    "failure_reason": { "type": "string" }
+  }
+}
