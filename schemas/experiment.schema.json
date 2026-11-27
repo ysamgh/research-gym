@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ysamgh/research-gym/schemas/experiment.schema.json",
+  "title": "Research Gym Experiment",
+  "description": "Versioned declaration of one bounded benchmark experiment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "experiment_id", "task_id", "task_version", "agent", "budget", "seed"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "task_version": { "type": "string", "minLength": 1 },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "model": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_iterations", "max_wall_time_seconds"],
+      "properties": {
+        "max_iterations": { "type": "integer", "minimum": 1 },
+        "max_wall_time_seconds": { "type": "integer", "minimum": 1 },
+        "max_cpu_cores": { "type": "number", "exclusiveMinimum": 0 },
+        "max_memory_mb": { "type": "integer", "minimum": 128 }
+      }
+    },
+    "seed": { "type": "integer" },
+    "candidate_revision": { "type": "string" },
+    "notes": { "type": "string" }
+  }
+}
