@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "research-gym"
+version = "0.1.0"
+description = "A benchmark and execution framework for evaluating autonomous AI research agents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Research Gym contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "jsonschema>=4.22",
+  "ruff>=0.6"
+]
+
+[project.scripts]
+research-gym = "research_gym.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/research_gym"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
