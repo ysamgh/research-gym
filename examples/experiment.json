@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "example-0001",
+  "task_id": "toy-supervised-learning",
+  "task_version": "0.1.0",
+  "agent": {
+    "name": "mock-agent",
+    "model": "none",
+    "version": "0.1.0"
+  },
+  "budget": {
+    "max_iterations": 3,
+    "max_wall_time_seconds": 300,
+    "max_cpu_cores": 2,
+    "max_memory_mb": 2048
+  },
+  "seed": 42,
+  "candidate_revision": "example-baseline",
+  "notes": "Illustrative contract only; not an executed experiment."
+}
